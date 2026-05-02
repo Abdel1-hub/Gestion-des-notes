@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title> مجمع مدارس الشروق المعرفي الحرة</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+<center><h1 style="color: #ef6c00;">مجمع مدارس الشروق المعرفي  الحرة</h1>
+    
+    <h1 style="color: #1a237e;">Groupe Scolaire AL chourough  El Maarivi privée </h1>
+<h2 style="color: #2e7d32;">إدارة الدرجات</h2>
+<h2 style="color: #c62828;">Gestion des notes</h2>
+</center>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap');
+*{font-family:'Cairo',sans-serif}
+body{background:beige;padding:20px}
+.card{border-radius:16px;box-shadow:0 8px 25px rgba(0,0,0,0.2);margin:15px 0;background:white;padding:20px}
+.card-header{background:#1a237e;color:white;border-radius:16px 16px 0 0!important;font-weight:800}
+.btn{padding:10px 20px;border:none;border-radius:10px;color:white;font-weight:700;margin:5px;cursor:pointer}
+.btn-primary{background:#1a237e}
+.btn-success{background:#2e7d32}
+.btn-danger{background:#c62828}
+.btn-warning{background:#ef6c00}
+.btn-info{background:#1565c0}
+.btn-dark{background:#212121}
+input,textarea,select{padding:10px;border:2px solid #e8eaf6;border-radius:10px;margin:5px;width:100%}
+table{width:100%;border-collapse:collapse;margin-top:12px;font-size:11px}
+th,td{border:1px solid #ccc;padding:6px;text-align:center}
+th{background:#1a237e;color:white;font-size:10px}
+.sub-row{background:#f5f7ff;padding:12px;border-radius:12px;border-right:4px solid #3949ab;margin:8px 0;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.sub-row b{min-width:140px;color:#1a237e;font-size:13px}
+.sub-row input{width:90px;padding:7px;font-weight:700}
+.sub-row.note-input{width:150px!important}
+#logoPreview{max-height:70px;margin:10px auto;border:3px solid #1a237e;border-radius:10px;display:block}
+.edit-mode{background:#fff8e1;border:3px solid #ff9800}
+.subject-card{background:#e3f2fd;padding:10px;border-radius:10px;margin:6px;display:inline-flex;align-items:center;gap:8px;border:2px solid #1976d2;font-weight:700}
+.coef-badge{background:#1a237e;color:white;padding:3px 8px;border-radius:8px;font-size:11px;font-weight:800}
+.decision-pass{color:#2e7d32;font-weight:900}
+.decision-fail{color:#c62828;font-weight:900}
+.decision-retake{color:#ef6c00;font-weight:900}
+@media print{.no-print{display:none!important}body{background:white}}
+</style>
+</head>
+<body>
+<div class="container-fluid">
+<div class="card mb-3 no-print">
+<div class="card-header"><i class="bi bi-gear-fill"></i> إعدادات المؤسسة</div>
+<div class="card-body">
+<div class="row g-2">
+<div class="col-md-4"><input type="text" id="schoolNameAr" class="form-control" value="مجمع مدارس الشروق المعرفي الحرة"></div>
+<div class="col-md-4"><input type="text" id="schoolNameFr" class="form-control" value="Groupe Scolaire AL chourough El Maarivi privé"></div>
+<div class="col-md-4"><input type="text" id="schoolTypeAr" class="form-control" value="ثانوية - اعدادية - ابتدائية - حضانة"></div>
+<div class="col-md-4"><input type="text" id="schoolTypeFr" class="form-control" value="Jardin d'enfants - Ecole Primaire - Collège - lycée"></div>
+<div class="col-md-2"><input type="text" id="tel1" class="form-control" value="22225075 - 44614445"></div>
+<div class="col-md-2"><input type="text" id="schoolYear" class="form-control" value="2025/2026"></div>
+<div class="col-md-2"><input type="text" id="trimestre" class="form-control" value="الفصل الأول"></div>
+<div class="col-md-2"><input type="text" id="director" class="form-control" value="المدير"></div>
+<div class="col-md-2"><input type="file" id="logoFile" class="form-control" accept="image/*"></div>
+</div>
+<div class="text-center mt-3">
+<img id="logoPreview" src="" style="display:none;">
+<button class="btn btn-primary mt-2" onclick="saveSettings()"><i class="bi bi-save"></i> حفظ الإعدادات</button>
+</div>
+</div>
+</div>
+
+<div class="card mb-3 no-print">
+<div class="card-header"><i class="bi bi-book-fill"></i> المواد وضارب المادة</div>
+<div class="card-body">
+<div class="row g-2">
+<div class="col-md-4"><input type="text" id="newSubjectAr" class="form-control" placeholder="اسم المادة عربي"></div>
+<div class="col-md-4"><input type="text" id="newSubjectFr" class="form-control" placeholder="Nom matière français"></div>
+<div class="col-md-2"><input type="number" id="coefSubject" class="form-control" placeholder="الضارب" value="2" min="1" max="9" step="1"></div>
+<div class="col-md-2"><button class="btn btn-primary w-100" onclick="addSubject()"><i class="bi bi-plus-circle"></i> إضافة</button></div>
+</div>
+<div id="subjectsList" class="mt-3"></div>
+</div>
+</div>
+
+<div class="card mb-3 no-print" id="formBox">
+<div class="card-header" id="title"><i class="bi bi-person-plus-fill"></i> إضافة نتيجة طالب</div>
+<div class="card-body">
+<div class="row g-2 mb-3">
+<div class="col-md-2"><input type="text" id="studentId" class="form-control" placeholder="رقم الطالب / N°"></div>
+<div class="col-md-3"><input type="text" id="studentName" class="form-control" placeholder="اسم التلميذ / Nom"></div>
+<div class="col-md-2"><input type="text" id="studentClass" class="form-control" placeholder="القسم / Classe"></div>
+<div class="col-md-2"><input type="number" id="studentRank" class="form-control" placeholder="الرتبة / Rang" min="0"></div>
+<div class="col-md-1"><input type="number" id="absences" class="form-control" placeholder="غياب" value="0" min="0"></div>
+<div class="col-md-2"><button class="btn btn-info btn-sm w-100 text-white" onclick="calcRanks()"><i class="bi bi-trophy"></i> حساب تلقائي</button></div>
+<div class="col-md-6"><input type="text" id="taqyimManual" class="form-control" placeholder="التقييم / Appréciation (اتركه فارغ للحساب التلقائي)"></div>
+<div class="col-md-6"><textarea id="note" class="form-control" placeholder="ملاحظات عامة / Appréciation générale" rows="2"></textarea></div>
+</div>
+<div id="gradesInputs"></div>
+<button id="saveBtn" class="btn btn-success mt-2" onclick="saveStudent()"><i class="bi bi-save"></i> حفظ النتيجة</button>
+<button id="cancelBtn" class="btn btn-secondary mt-2" onclick="cancelEdit()" style="display:none;"><i class="bi bi-x-circle"></i> إلغاء</button>
+</div>
+</div>
+
+<div class="card no-print">
+<div class="card-header"><i class="bi bi-table"></i> كشف النتائج</div>
+<div class="card-body">
+<div class="row g-2 mb-3">
+<div class="col-md-3"><input type="text" id="searchId" class="form-control" placeholder="رقم الطالب للسحب"></div>
+<div class="col-md-9 d-flex flex-wrap gap-2">
+<button class="btn btn-warning" onclick="editStudent()"><i class="bi bi-pencil"></i> تعديل</button>
+<button class="btn btn-info text-white" onclick="calcRanks()"><i class="bi bi-trophy"></i> حساب الرتب</button>
+<button class="btn btn-primary" onclick="exportWord()"><i class="bi bi-file-earmark-word"></i> سحب Word</button>
+<button class="btn btn-danger" onclick="exportPDF()"><i class="bi bi-file-earmark-pdf"></i> سحب PDF</button>
+<button class="btn btn-success" onclick="exportExcel()"><i class="bi bi-file-earmark-excel"></i> Excel</button>
+<button class="btn btn-dark" onclick="deleteAll()"><i class="bi bi-trash"></i> حذف الكل</button>
+</div>
+</div>
+<div class="table-responsive">
+<table id="mainTable"><thead id="thead"></thead><tbody id="tbody"></tbody></table>
+</div>
+</div>
+</div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script>
+let subjects=JSON.parse(localStorage.getItem('subjects_sh'))||[
+{nameAr:'العربية',nameFr:'Arabe',coef:2},
+{nameAr:'التربية الإسلامية',nameFr:'Éducation Islamique',coef:2},
+{nameAr:'الرياضيات',nameFr:'Mathématiques',coef:2},
+{nameAr:'الفيزياء',nameFr:'Physique chimie',coef:2},
+{nameAr:'الفرنسية',nameFr:'Français',coef:2}
+];
+let students=JSON.parse(localStorage.getItem('students_sh'))||[];
+let settings=JSON.parse(localStorage.getItem('settings_sh'))||{
+schoolNameAr:'مجمع مدارس الشروق المعرفي الحرة',
+schoolNameFr:'Groupe Scolaire AL chourough El Maarivi privé',
+schoolTypeAr:'ثانوية - اعدادية - ابتدائية - حضانة',
+schoolTypeFr:"Jardin d'enfants - Ecole Primaire - Collège - lycée",
+tel1:'22225075 - 44614445',
+year:'2025/2026',
+trimestre:'الفصل الأول',
+director:'المدير',
+logo:''
+};
+let editIndex=-1;
+let oldStudentId='';
+
+Object.keys(settings).forEach(key=>{const el=document.getElementById(key);if(el)el.value=settings[key];});
+if(settings.logo){document.getElementById('logoPreview').src=settings.logo;document.getElementById('logoPreview').style.display='block';}
+
+function saveSettings(){
+Object.keys(settings).forEach(key=>{const el=document.getElementById(key);if(el)settings[key]=el.value;});
+const file=document.getElementById('logoFile').files[0];
+if(file){const r=new FileReader();r.onload=e=>{settings.logo=e.target.result;localStorage.setItem('settings_sh',JSON.stringify(settings));document.getElementById('logoPreview').src=settings.logo;document.getElementById('logoPreview').style.display='block';};r.readAsDataURL(file);}else{localStorage.setItem('settings_sh',JSON.stringify(settings));}
+alert('✅ تم الحفظ');}
+
+function addSubject(){
+const ar=document.getElementById('newSubjectAr').value.trim();
+const fr=document.getElementById('newSubjectFr').value.trim();
+const coef=parseFloat(document.getElementById('coefSubject').value)||2;
+if(!ar||!fr)return alert('اكتب اسم المادة');
+subjects.push({nameAr:ar,nameFr:fr,coef});
+localStorage.setItem('subjects_sh',JSON.stringify(subjects));
+students.forEach(s=>s.marks.push({devoir1:0,devoir2:0,devoir3:0,exam:0,teacherNote:''}));
+saveData();renderSubjects();renderGradeInputs();show();
+document.getElementById('newSubjectAr').value='';document.getElementById('newSubjectFr').value='';}
+
+function delSubject(i){
+if(confirm('حذف المادة؟')){subjects.splice(i,1);students.forEach(s=>s.marks.splice(i,1));localStorage.setItem('subjects_sh',JSON.stringify(subjects));saveData();renderSubjects();renderGradeInputs();show();}}
+
+function renderSubjects(){
+document.getElementById('subjectsList').innerHTML=subjects.map((s,i)=>`<span class="subject-card d-inline-block p-2 m-1"><b>${s.nameAr} / ${s.nameFr}</b><span class="coef-badge">×${s.coef}</span><button class="btn btn-danger btn-sm ms-2" onclick="delSubject(${i})"><i class="bi bi-x"></i></button></span>`).join('');
+renderGradeInputs();show();}
+
+function renderGradeInputs(){
+document.getElementById('gradesInputs').innerHTML=subjects.map((s,i)=>`
+<div class="sub-row"><b>${s.nameAr} / ${s.nameFr} (×${s.coef}):</b>
+<input type="number" id="devoir1_${i}" class="form-control" placeholder="امتحان1×1" max="20" step="0.25">
+<input type="number" id="devoir2_${i}" class="form-control" placeholder="امتحان2×2" max="20" step="0.25">
+<input type="number" id="compo_${i}" class="form-control" placeholder="امتحان3×3" max="20" step="0.25">
+<input type="number" id="exam_${i}" class="form-control" placeholder="Devoirs×3" max="20" step="0.25">
+<input type="text" id="teacherNote_${i}" class="form-control note-input" placeholder="ملاحظة / Observation">
+</div>`).join('');}
+
+function calcSubjectAvg(d1,d2,d3,exam){return parseFloat(((d1*1+d2*2+d3*3+exam*3)/9).toFixed(2))}
+function calcSubjectPoints(d1,d2,d3,exam,coef){return parseFloat((calcSubjectAvg(d1,d2,d3,exam)*coef).toFixed(2))}
+function calcOverallAvg(marks){let t=0,c=0;marks.forEach((m,i)=>{t+=calcSubjectPoints(m.devoir1,m.devoir2,m.devoir3,m.exam,subjects[i].coef);c+=subjects[i].coef});return parseFloat((t/c).toFixed(2))}
+function calcOverallTotal(marks){let t=0;marks.forEach((m,i)=>{t+=calcSubjectPoints(m.devoir1,m.devoir2,m.devoir3,m.exam,subjects[i].coef)});return parseFloat(t.toFixed(2))}
+function getTaqyimAuto(a){return a>=18?'ممتاز':a>=16?'جيد جدا':a>=14?'جيد':a>=10?'مقبول':'ضعيف'}
+function getDecision(a){return a>=10?'ناجح':a>=9?'استدراك':'راسب'}
+function getDecisionClass(d){return d==='ناجح'?'decision-pass':d==='راسب'?'decision-fail':'decision-retake'}
+
+function saveStudent(){
+const id=document.getElementById('studentId').value.trim();
+const name=document.getElementById('studentName').value.trim();
+const cls=document.getElementById('studentClass').value.trim();
+const rankManual=parseInt(document.getElementById('studentRank').value)||0;
+const absences=parseInt(document.getElementById('absences').value)||0;
+const note=document.getElementById('note').value.trim();
+const taqyimManual=document.getElementById('taqyimManual').value.trim();
+if(!id||!name)return alert('اكتب الرقم والاسم');
+const marks=subjects.map((s,i)=>({
+devoir1:parseFloat(document.getElementById(`devoir1_${i}`).value)||0,
+devoir2:parseFloat(document.getElementById(`devoir2_${i}`).value)||0,
+devoir3:parseFloat(document.getElementById(`compo_${i}`).value)||0,
+exam:parseFloat(document.getElementById(`exam_${i}`).value)||0,
+teacherNote:document.getElementById(`teacherNote_${i}`).value.trim()
+}));
+const avg=calcOverallAvg(marks);const total=calcOverallTotal(marks);
+const taqyim=taqyimManual||getTaqyimAuto(avg);
+const student={id,name,class:cls,absences,note,taqyim,marks,avg,total,totalCoef:subjects.reduce((s,m)=>s+m.coef,0),decision:getDecision(avg),rank:rankManual};
+if(editIndex>=0){
+if(id!==oldStudentId && students.some((s,idx)=>s.id===id && idx!==editIndex)){
+return alert('⚠️ تنبيه: الرقم المدرسي "'+id+'" موجود لطالب آخر! غيّر الرقم');
+}
+students[editIndex]=student;alert('✅ تم التعديل');cancelEdit();
+}else{
+if(students.some(s=>s.id===id))return alert('⚠️ تنبيه: الرقم المدرسي "'+id+'" موجود مسبقاً!');
+students.push(student);alert('✅ تمت الإضافة');
+}
+saveData();clear();show();}
+
+function editStudent(){
+const id=document.getElementById('searchId').value.trim();
+editIndex=students.findIndex(s=>s.id===id);
+if(editIndex===-1)return alert('⚠️ الطالب غير موجود');
+const s=students[editIndex];
+oldStudentId=s.id;
+document.getElementById('studentId').value=s.id;document.getElementById('studentName').value=s.name;document.getElementById('studentClass').value=s.class;document.getElementById('studentRank').value=s.rank||0;document.getElementById('absences').value=s.absences||0;document.getElementById('note').value=s.note||'';document.getElementById('taqyimManual').value=s.taqyim||'';
+s.marks.forEach((m,i)=>{document.getElementById(`devoir1_${i}`).value=m.devoir1;document.getElementById(`devoir2_${i}`).value=m.devoir2;document.getElementById(`compo_${i}`).value=m.devoir3;document.getElementById(`exam_${i}`).value=m.exam;document.getElementById(`teacherNote_${i}`).value=m.teacherNote||'';});
+document.getElementById('title').innerHTML='<i class="bi bi-pencil-fill"></i> تعديل بيانات الطالب';document.getElementById('saveBtn').innerHTML='<i class="bi bi-save"></i> حفظ التعديل';document.getElementById('cancelBtn').style.display='inline';document.getElementById('formBox').classList.add('edit-mode');window.scrollTo(0,0);}
+
+function cancelEdit(){editIndex=-1;oldStudentId='';document.getElementById('title').innerHTML='<i class="bi bi-person-plus-fill"></i> إضافة نتيجة طالب';document.getElementById('saveBtn').innerHTML='<i class="bi bi-save"></i> حفظ النتيجة';document.getElementById('cancelBtn').style.display='none';document.getElementById('formBox').classList.remove('edit-mode');clear();}
+function clear(){document.getElementById('studentId').value='';document.getElementById('studentName').value='';document.getElementById('studentClass').value='';document.getElementById('studentRank').value='';document.getElementById('absences').value='0';document.getElementById('note').value='';document.getElementById('taqyimManual').value='';subjects.forEach((s,i)=>{document.getElementById(`devoir1_${i}`).value='';document.getElementById(`devoir2_${i}`).value='';document.getElementById(`compo_${i}`).value='';document.getElementById(`exam_${i}`).value='';document.getElementById(`teacherNote_${i}`).value='';});}
+function del(i){if(confirm('🗑️ حذف الطالب؟')){students.splice(i,1);saveData();show();}}
+function deleteAll(){if(confirm('⚠️ حذف كل الطلاب؟')){students=[];saveData();show();}}
+function calcRanks(){if(students.length===0)return alert('لا يوجد طلاب');students.sort((a,b)=>b.avg-a.avg);students.forEach((s,i)=>s.rank=i+1);saveData();show();alert('✅ تم حساب الرتب تلقائيا');}
+function saveData(){localStorage.setItem('students_sh',JSON.stringify(students));}
+
+function show(){
+const thead=document.getElementById('thead');
+let head='<tr><th>الرتبة</th><th>الرقم</th><th>الاسم</th><th>القسم</th>';
+subjects.forEach(s=>head+=`<th>${s.nameAr}<br><small>×${s.coef}</small></th>`);
+head+='<th>المعدل</th><th>المجموع</th><th>التقييم</th><th>القرار</th><th>حذف</th></tr>';
+thead.innerHTML=head;
+document.getElementById('tbody').innerHTML=students.map((s,i)=>`<tr><td>${s.rank||'-'}</td><td>${s.id}</td><td>${s.name}</td><td>${s.class}</td>${s.marks.map(m=>`<td>${calcSubjectAvg(m.devoir1,m.devoir2,m.devoir3,m.exam)}</td>`).join('')}<td><b>${s.avg}</b></td><b>${s.total}</b></td><td>${s.taqyim}</td><td class="${getDecisionClass(s.decision)}">${s.decision}</td><td><button class="btn btn-danger btn-sm" onclick="del(${i})"><i class="bi bi-trash"></i></button></td></tr>`).join('');}
+
+function generateBulletinHTML(s){
+let totalGeneral=0,totalCoefGeneral=0;
+const rows=s.marks.map((m,i)=>{
+    const d1=m.devoir1, d2=m.devoir2, d3=m.devoir3, ex=m.exam;
+    const moy=calcSubjectAvg(d1,d2,d3,ex);
+    const pts=parseFloat((moy*subjects[i].coef).toFixed(2));
+    totalGeneral+=pts;totalCoefGeneral+=subjects[i].coef;
+
+    return`<tr>
+    <td style="border:1pt solid #000;padding:4px;text-align:right;font-size:9pt;">${subjects[i].nameAr}</td>
+    <td style="border:1pt solid #000;padding:4px;">${d1}</td>
+    <td style="border:1pt solid #000;padding:4px;">×1</td>
+    <td style="border:1pt solid #000;padding:4px;">${d2}</td>
+    <td style="border:1pt solid #000;padding:4px;">×2</td>
+    <td style="border:1pt solid #000;padding:4px;">${d3}</td>
+    <td style="border:1pt solid #000;padding:4px;">×3</td>
+    <td style="border:1pt solid #000;padding:4px;">${ex}</td>
+    <td style="border:1pt solid #000;padding:4px;">×3</td>
+    <td style="border:1pt solid #000;padding:4px;font-weight:700;">${subjects[i].coef}</td>
+    <td style="border:1pt solid #000;padding:4px;font-weight:700;">${moy}</td>
+    <td style="border:1pt solid #000;padding:4px;font-weight:700;">${pts.toFixed(2)}</td>
+    <td style="border:1pt solid #000;padding:4px;font-size:8pt;">${m.teacherNote||''}</td>
+    </tr>`}).join('');
+
+const decisionColor=s.decision==='ناجح'?'#2e7d32':s.decision==='راسب'?'#c62828':'#ef6c00';
+
+return`<html xmlns:o="urn:schemas-microsoft-com:office" xmlns:w="urn:schemas-microsoft-com:office:word">
+<head><meta charset="UTF-8">
+<style>
+@page{size:A4;margin:0.8cm}body{font-family:'Arial',sans-serif;direction:rtl;font-size:10pt}
+table{border-collapse:collapse;width:100%;margin:8px 0}td,th{border:1pt solid #000;padding:4px;text-align:center;font-size:8pt}
+.header-table td{border:none}.blue-bg{background:#1a237e;color:white}.light-blue{background:#e3f2fd}.orange-bg{background:#fff3e0}
+</style></head><body>
+
+<div style="border:2pt solid #000;padding:8px;text-align:center;">
+${settings.logo?`<img src="${settings.logo}" style="max-height:70px;">`:''}
+<div style="font-size:10pt;margin-top:5px;">Efficacité - Travail - Excellence</div>
+<div style="font-size:10pt;">كفاءة - عمل - تميز</div>
+</div>
+
+<div style="text-align:center;margin:8px 0;font-size:11pt;font-weight:700;">
+${settings.schoolNameAr}<br>
+${settings.schoolNameFr}
+</div>
+
+<div style="text-align:center;font-size:9pt;margin-bottom:8px;">
+${settings.schoolTypeAr}<br>
+${settings.schoolTypeFr}
+</div>
+
+<div style="border:1pt solid #000;padding:4px;text-align:center;margin-bottom:8px;font-size:9pt;">
+السنة الدراسية / Année Scolaire: ${settings.year} | الفصل / Trimestre: ${settings.trimestre}
+</div>
+
+<div style="text-align:center;font-size:13pt;font-weight:700;margin:12px 0;">
+كشف درجات / Bulletin de Notes
+</div>
+
+<table style="margin-bottom:8px;font-size:9pt;">
+<tr>
+<td style="width:25%;font-weight:700;">اسم التلميذ / Nom:</td>
+<td style="width:35%;">${s.name}</td>
+<td style="width:20%;font-weight:700;">رقم الطالب / N°:</td>
+<td style="width:20%;">${s.id}</td>
+</tr>
+<tr>
+<td style="font-weight:700;">القسم / Classe:</td>
+<td>${s.class}</td>
+<td style="font-weight:700;">الغياب / Absences:</td>
+<td>${s.absences||0}</td>
+</tr>
+<tr>
+<td style="font-weight:700;">الرتبة / Rang:</td>
+<td>${s.rank||'-'}</td>
+<td colspan="2"></td>
+</tr>
+</table>
+
+<table>
+<thead>
+<tr class="blue-bg">
+<th rowspan="2" style="width:10%;">المادة<br>Matière</th>
+<th colspan="2">امتحان1<br>Examen1</th>
+<th colspan="2">امتحان2<br>Examen2</th>
+<th colspan="2">امتحان3<br>Examen3</th>
+<th colspan="2">Devoirs<br>اختبارات</th>
+<th rowspan="2" style="width:5%;">الضارب<br>Coef</th>
+<th rowspan="2" style="width:5%;">المعدل<br>Moyenne</th>
+<th rowspan="2" style="width:5%;">النقاط<br>Points</th>
+<th rowspan="2" style="width:18%;">ملاحظات<br>Observations</th>
+</tr>
+<tr class="blue-bg">
+<th>نقطة<br>Note</th><th>×1</th>
+<th>نقطة<br>Note</th><th>×2</th>
+<th>نقطة<br>Note</th><th>×3</th>
+<th>نقطة<br>Note</th><th>×3</th>
+</tr>
+</thead>
+<tbody>${rows}</tbody>
+<tfoot>
+<tr style="background:#e3f2fd;font-weight:700;">
+<td colspan="9">المجموع العام / Total Général</td>
+<td>${totalCoefGeneral}</td>
+<td>-</td>
+<td>${totalGeneral.toFixed(2)}</td>
+<td></td>
+</tr>
+</tfoot>
+</table>
+
+<table style="margin-top:12px;">
+<tr>
+<td class="light-blue" style="width:50%;padding:12px;">
+<div style="font-weight:700;font-size:11pt;">المعدل العام / Moyenne Générale</div>
+<div style="font-size:18pt;font-weight:700;color:#1a237e;margin:8px 0;">${s.avg}</div>
+<div style="font-size:9pt;">التقييم / Appréciation : ${s.taqyim}</div>
+</td>
+<td class="orange-bg" style="width:50%;padding:12px;">
+<div style="font-weight:700;font-size:11pt;">القرار / Décision</div>
+<div style="font-size:16pt;font-weight:700;color:${decisionColor};margin:8px 0;">${s.decision}</div>
+</td>
+</tr>
+</table>
+
+<div style="margin-top:15px;text-align:left;font-size:9pt;">
+إمضاء المدير / Signature du Directeur<br><br>
+<strong>${settings.director}</strong>
+</div>
+
+<div style="margin-top:15px;text-align:center;border:1pt solid #000;padding:4px;font-size:9pt;">
+Tel: ${settings.tel1}
+</div>
+</body></html>`;}
+
+function exportWord(){
+const id=prompt('📝 اكتب الرقم المدرسي:');
+const s=students.find(x=>x.id===id);
+if(!s)return alert('⚠️ الطالب غير موجود');
+if(!s.rank||s.rank===0)calcRanks();
+const html=generateBulletinHTML(s);
+const blob=new Blob(['\ufeff',html],{type:'application/msword'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=`كشف_${s.name}_${s.id}.doc`;a.click();URL.revokeObjectURL(url);}
+
+function exportPDF(){
+const id=prompt('📝 اكتب الرقم المدرسي:');
+const s=students.find(x=>x.id===id);
+if(!s)return alert('⚠️ الطالب غير موجود');
+if(!s.rank||s.rank===0)calcRanks();
+const html=generateBulletinHTML(s);
+const win=window.open('','_blank');
+win.document.write(html);
+win.document.close();
+win.print();}
+
+function exportExcel(){
+if(students.length===0)return alert('لا يوجد طلاب');
+let csv='\ufeffالرقم المدرسي,اسم التلميذ,القسم,';
+subjects.forEach(s=>csv+=`${s.nameAr} - امتحان1,${s.nameAr} - امتحان2,${s.nameAr} - امتحان3,${s.nameAr} - Devoirs,${s.nameAr} - معدل,${s.nameAr} - ملاحظات,`);
+csv+='المعدل العام,المجموع,التقييم,القرار,الرتبة\n';
+students.forEach(s=>{
+csv+=`${s.id},${s.name},${s.class},`;
+s.marks.forEach(m=>{const avg=calcSubjectAvg(m.devoir1,m.devoir2,m.devoir3,m.exam);csv+=`${m.devoir1},${m.devoir2},${m.devoir3},${m.exam},${avg},"${m.teacherNote||''}",`;});
+csv+=`${s.avg},${s.total},${s.taqyim},${s.decision},${s.rank}\n`;
+});
+const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'});
+const url=URL.createObjectURL(blob);
+const a=document.createElement('a');
+a.href=url;a.download=`نتائج_${settings.year}.csv`;a.click();
+URL.revokeObjectURL(url);}
+
+renderSubjects();
+</script>
+</body>
+</html>
